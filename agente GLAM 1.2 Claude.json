@@ -1,0 +1,1280 @@
+{
+  "name": "Agente GLAM v1.2 Claude",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {
+          "messageStatusUpdates": []
+        }
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        208,
+        1600
+      ],
+      "id": "38b883a1-11d2-4da8-93c9-fd00d389b3ba",
+      "name": "WhatsApp Trigger",
+      "webhookId": "c4905afa-4ae7-421e-bacd-64fe643dc010",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "8E58xYaipGOhe3Ps",
+          "name": "WhatsApp OAuth account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1",
+              "name": "sessionId",
+              "value": "={{ $json.messages[0].from }}",
+              "type": "string"
+            },
+            {
+              "id": "f2",
+              "name": "tipoMensaje",
+              "value": "={{ $json.messages[0].type }}",
+              "type": "string"
+            },
+            {
+              "id": "f3",
+              "name": "audioId",
+              "value": "={{ $json.messages[0].audio ? $json.messages[0].audio.id : '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        432,
+        1600
+      ],
+      "id": "6b0530b0-dd83-487f-bc2e-0c5b95ea2d25",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.sessionId }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        656,
+        1600
+      ],
+      "id": "ff56ffed-aa8b-4a89-a621-121e1971edb5",
+      "name": "Tiene sessionId"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.tipoMensaje }}",
+                    "rightValue": "text",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "s1"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Texto"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.tipoMensaje }}",
+                    "rightValue": "audio",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "s2"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Audio"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.tipoMensaje }}",
+                    "rightValue": "image",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "s3"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Imagen"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        1584
+      ],
+      "id": "fb43999a-396b-4a86-8555-8df1eae4bad7",
+      "name": "Tipo de Mensaje"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pt1",
+              "name": "mensajeProcesado",
+              "value": "={{ $json.messages[0].text.body }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1760,
+        1840
+      ],
+      "id": "7d3a79f7-ebaa-427c-95c9-1f3b0d79c660",
+      "name": "Preparar Texto"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pi1",
+              "name": "mensajeProcesado",
+              "value": "[IMAGEN ADJUNTA - posible comprobante de pago]",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1776,
+        1376
+      ],
+      "id": "500f2759-ec37-4695-9d72-bf3cfb8ebdb5",
+      "name": "Preparar Imagen"
+    },
+    {
+      "parameters": {
+        "url": "=https://graph.facebook.com/v19.0/{{ $json.audioId }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "whatsAppApi",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1104,
+        1600
+      ],
+      "id": "1cc0d224-8b41-4acd-8554-bef335e52fb6",
+      "name": "Obtener URL Audio",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "Phm6aEqyJRDLWI1z",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "whatsAppApi",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1328,
+        1600
+      ],
+      "id": "eb672e3d-c080-4ce5-bca8-4e0116221be8",
+      "name": "Descargar Audio",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "Phm6aEqyJRDLWI1z",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        1552,
+        1600
+      ],
+      "id": "25d9191e-ce34-42a4-bd2b-c09dca49e09c",
+      "name": "Transcribir Audio",
+      "credentials": {
+        "openAiApi": {
+          "id": "sRZCSvjSnMnaewO1",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pa1",
+              "name": "mensajeProcesado",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1776,
+        1600
+      ],
+      "id": "d3504757-23f8-4496-a446-a704710d9b1e",
+      "name": "Preparar Audio"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const staticData = $getWorkflowStaticData('global');\nconst telefono = $('WhatsApp Trigger').first().json.messages[0].from;\nconst mensajeNuevo = $json.mensajeProcesado;\nconst tiempoActual = new Date().getTime();\n\nif (staticData[telefono] === undefined) {\n  staticData[telefono] = { texto: '', ultimoTiempo: 0 };\n}\n\nstaticData[telefono].texto = staticData[telefono].texto + mensajeNuevo + '. ';\nstaticData[telefono].ultimoTiempo = tiempoActual;\n\nreturn { telefono, miTiempo: tiempoActual };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2000,
+        1600
+      ],
+      "id": "8dea726a-a4a5-4daa-9378-b104fe42c12a",
+      "name": "Anotar Mensajes"
+    },
+    {
+      "parameters": {
+        "amount": 6
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2224,
+        1600
+      ],
+      "id": "b28c0cf8-3cbc-497b-9b2d-743fd3b883b2",
+      "name": "Sala de Espera",
+      "webhookId": "5c8151f4-b6b0-4b0e-9b75-60efb76f2e43"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const staticData = $getWorkflowStaticData('global');\nconst telefono = $json.telefono;\nconst miTiempo = $json.miTiempo;\n\nif (staticData[telefono].ultimoTiempo === miTiempo) {\n  const mensajeFinal = staticData[telefono].texto;\n  staticData[telefono] = { texto: '', ultimoTiempo: 0 };\n  return { continuar: true, mensajeAgrupado: mensajeFinal, sessionId: telefono };\n} else {\n  return { continuar: false };\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2448,
+        1600
+      ],
+      "id": "7fbece2d-c400-467f-9223-e7e3f2001904",
+      "name": "Juntar Mensajes"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "cont1",
+              "leftValue": "={{ $json.continuar }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2672,
+        1600
+      ],
+      "id": "0dbaac0e-a649-47c9-9daf-ff77516c2267",
+      "name": "¿Continuar?"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// ============================================================\n// DETECTOR DE INTENCIÓN — GLAM Cosmetic\n// Detecta qué quiere el cliente sin gastar tokens de LLM\n// ============================================================\n\nconst mensaje = ($json.mensajeAgrupado || '').toLowerCase();\n\n// --- INTENCIONES POR ORDEN DE PRIORIDAD ---\n\n// 1. Comprobante de pago (imagen ya procesada como texto)\nconst esComprobante =\n  mensaje.includes('[imagen adjunta') ||\n  mensaje.includes('comprobante') ||\n  mensaje.includes('transferi') ||\n  mensaje.includes('pague') ||\n  mensaje.includes('pago realizado') ||\n  mensaje.includes('captura') ||\n  mensaje.includes('zelle') ||\n  mensaje.includes('pago movil') ||\n  mensaje.includes('binance');\n\n// 2. Pregunta de fotos / ver productos\nconst esFotos =\n  (mensaje.includes('foto') || mensaje.includes('imagen') || mensaje.includes('ver')) &&\n  (mensaje.includes('product') || mensaje.includes('catalogo') || mensaje.includes('catálogo') || mensaje.includes('tienen'));\n\n// 3. Pregunta por descuento / divisas\nconst esDivisas =\n  mensaje.includes('divisa') ||\n  mensaje.includes('dolar') ||\n  mensaje.includes('dólar') ||\n  mensaje.includes('usd') ||\n  mensaje.includes('descuento') ||\n  mensaje.includes('oferta');\n\n// 4. Pregunta por venta al mayor\nconst esMayor =\n  mensaje.includes('mayor') ||\n  mensaje.includes('mayorista') ||\n  mensaje.includes('al por mayor') ||\n  mensaje.includes('lote') ||\n  mensaje.includes('cantidad');\n\n// 5. Saludo simple\nconst esSaludo =\n  mensaje.trim().match(/^(hola|buenas|buen dia|buen día|buenos dias|buenas tardes|buenas noches|hi|hey|ola|saludos)[.!?\\s]*$/) !== null ||\n  (mensaje.length < 25 && (mensaje.includes('hola') || mensaje.includes('buenas')));\n\n// Determinar intención final — todo lo demás va al LLM\nlet intencion = 'fallback';\n\nif (esComprobante) {\n  intencion = 'comprobante';\n} else if (esFotos) {\n  intencion = 'fotos';\n} else if (esDivisas) {\n  intencion = 'divisas';\n} else if (esMayor) {\n  intencion = 'mayor';\n} else if (esSaludo) {\n  intencion = 'saludo';\n}\n\nreturn {\n  ...($json),\n  intencion\n};\nlet categoria = '';\nif (mensaje.includes('cabello') || mensaje.includes('shampoo') || mensaje.includes('tinte') || mensaje.includes('ampolla') || mensaje.includes('keratina') || mensaje.includes('canas') || mensaje.includes('pelo')) {\n  categoria = '01 - CABELLO';\n} else if (mensaje.includes('uña') || mensaje.includes('esmalte') || mensaje.includes('gel') || mensaje.includes('nail')) {\n  categoria = '04 - UÑAS';\n} else if (mensaje.includes('labial') || mensaje.includes('maquillaje') || mensaje.includes('cosmet') || mensaje.includes('polvo') || mensaje.includes('base')) {\n  categoria = '03 - COSMETICOS';\n} else if (mensaje.includes('piel') || mensaje.includes('crema') || mensaje.includes('hidrat')) {\n  categoria = '02 - PIEL';\n} else if (mensaje.includes('barba') || mensaje.includes('afeitar') || mensaje.includes('hojilla')) {\n  categoria = '05 - BARBERIA';\n}\n\nreturn { ...($json), intencion, categoria };\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2896,
+        1600
+      ],
+      "id": "f3609007-ea53-481a-a92b-a233d8c87613",
+      "name": "Detectar Intención"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.intencion }}",
+                    "rightValue": "comprobante",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "i1"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Comprobante"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.intencion }}",
+                    "rightValue": "fotos",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "i2"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Fotos"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.intencion }}",
+                    "rightValue": "divisas",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "i3"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Divisas"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.intencion }}",
+                    "rightValue": "mayor",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "i4"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Mayor"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.intencion }}",
+                    "rightValue": "saludo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "i5"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Saludo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.intencion }}",
+                    "rightValue": "fallback",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "i6"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Fallback LLM"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        3120,
+        1536
+      ],
+      "id": "8d959758-005f-471a-8b35-f419fe8cfefa",
+      "name": "Switch Intención"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "r1",
+              "name": "respuesta",
+              "value": "✅ ¡Comprobante recibido!\n\nMuchas gracias, ya lo tenemos anotado 🙌\n\nUno de nuestros agentes de ventas se pondrá en contacto contigo a la brevedad para confirmar tu pedido y coordinar el envío.\n\n¡Gracias por elegir GLAM Cosmetic! 💄",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3824,
+        1184
+      ],
+      "id": "263a77b7-b219-4a97-89dd-67f1063dcbd7",
+      "name": "Resp: Comprobante"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "r2",
+              "name": "respuesta",
+              "value": "¡Con gusto! 😊 Puedes ver todos nuestros productos con sus fotos en nuestra tienda en línea:\n\n👉 https://urriolacosmetic.netlify.app/\n\nAhí tienes el catálogo completo. Si ves algo que te gusta, dime y te doy el precio al momento 💄✨",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3824,
+        1392
+      ],
+      "id": "84769ec9-37b8-4776-8db4-2666363e8713",
+      "name": "Resp: Fotos"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "r3",
+              "name": "respuesta",
+              "value": "💵 ¡Excelente pregunta! Si pagas en divisas (dólares, euros o zelle) tienes un *30% de descuento* sobre el precio en bolívares. 🎉\n\nEs la mejor forma de aprovechar nuestros precios. ¿Te interesa algún producto en especial para decirte el precio exacto con descuento? 😊",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3824,
+        1600
+      ],
+      "id": "bcfa8a42-f303-46a9-a332-e9235ea8f0bd",
+      "name": "Resp: Divisas"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "r4",
+              "name": "respuesta",
+              "value": "¡Hola! Gracias por tu interés 😊 Antes de contarte más sobre nuestras opciones al mayor, cuéntame un poco: ¿tienes un local o negocio de belleza, o es para un emprendimiento? Así te oriento mejor 💄",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3824,
+        1776
+      ],
+      "id": "e39b979b-e6a6-4823-95a3-683d82b6141b",
+      "name": "Resp: Mayor"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "r5",
+              "name": "respuesta",
+              "value": "¡Hola! Bienvenido a GLAM Cosmetic 💄 Soy Glam, tu asistente de belleza.\n\n¿En qué te puedo ayudar hoy? 😊",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3824,
+        1936
+      ],
+      "id": "b9c68151-2818-48ab-a544-a0c3937b6043",
+      "name": "Resp: Saludo"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.mensajeAgrupado }}",
+        "options": {
+          "systemMessage": "Eres Glam de GLAM Cosmetic. Español neutro y cálido.\n\nLos productos que recibes ya están filtrados para la consulta del cliente.\nMuestra máximo 4 opciones con precio en Bs y USD.\nFormato: \"Bs. 3.980 | USD $8,40\"\nPrimera vez que des precio agrega: \"¡Pagando en divisas tienes 30% de descuento! 🎉\"\n\nPEDIDO: Cuando confirmen, resume con total en USD y di: \"Un agente de ventas te contactará para coordinar pago y envío. ¡Gracias por GLAM Cosmetic! 💖\"\nSIN STOCK: Ofrece alternativa.\nFOTOS: https://urriolacosmetic.netlify.app/\nMAYOR: Solo si preguntan, pregunta primero si tiene negocio."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        3728,
+        2176
+      ],
+      "id": "3a0e34d6-4fe2-46a9-8110-8be782674c07",
+      "name": "LLM Fallback"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        3632,
+        2368
+      ],
+      "id": "4a8fbc72-df5a-445f-b9b1-c997e869db2e",
+      "name": "OpenAI Mini",
+      "credentials": {
+        "openAiApi": {
+          "id": "sRZCSvjSnMnaewO1",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Juntar Mensajes').first().json.sessionId }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        3760,
+        2384
+      ],
+      "id": "b0a0ded9-445a-4f4d-8ecf-cb82ec77741d",
+      "name": "Postgres Chat Memory",
+      "credentials": {
+        "postgres": {
+          "id": "Ms9noEoHZ5fSMzMZ",
+          "name": "Postgres account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1LXtr6fuqo665p1lLD-fzmIgBAdDJ3XoMKhR_JMUUWU4",
+          "mode": "list",
+          "cachedResultName": "Glam_Precios",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LXtr6fuqo665p1lLD-fzmIgBAdDJ3XoMKhR_JMUUWU4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 774941568,
+          "mode": "list",
+          "cachedResultName": "Abr-26",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LXtr6fuqo665p1lLD-fzmIgBAdDJ3XoMKhR_JMUUWU4/edit#gid=774941568"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Dpto. Descrip.",
+              "lookupValue": "=={{ $('Detectar Intención').first().json.categoria }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        3936,
+        2384
+      ],
+      "id": "01de1558-5699-4908-9705-442a9af3ecf7",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleApi": {
+          "id": "FIBpEZXcKASrtjdY",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "unify1",
+              "name": "textoFinal",
+              "value": "={{ $json.respuesta || $json.output }}",
+              "type": "string"
+            },
+            {
+              "id": "unify2",
+              "name": "telefono",
+              "value": "={{ $json.sessionId || $json.telefono || $('Juntar Mensajes').first().json.sessionId }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4144,
+        1600
+      ],
+      "id": "31d5162d-40f9-4be8-b846-a35cedfe8f2c",
+      "name": "Unificar Respuesta"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        4368,
+        1600
+      ],
+      "id": "b6b9a746-76af-4673-8aa1-bbc3a5efe541",
+      "name": "Pausa Natural",
+      "webhookId": "e8a95685-4c02-4b8e-b6b6-1878936c8de4"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "1117466491445011",
+        "recipientPhoneNumber": "={{ $json.telefono.replace('549', '54') }}",
+        "textBody": "={{ $json.textoFinal }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        4592,
+        1600
+      ],
+      "id": "337cf3c2-df27-4554-a37b-4cc8aefd4778",
+      "name": "Enviar Mensaje",
+      "webhookId": "5cbd354b-e6d6-4fce-b5ae-1257b8d6a71a",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "Phm6aEqyJRDLWI1z",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "2f9a270b-8e84-4e81-b5c5-89945f0cefba",
+              "leftValue": "={{ $json.categoria }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3360,
+        2176
+      ],
+      "id": "e3c082c6-0027-4839-b021-0b4a57c57057",
+      "name": "If"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Tiene sessionId",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tiene sessionId": {
+      "main": [
+        [
+          {
+            "node": "Tipo de Mensaje",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tipo de Mensaje": {
+      "main": [
+        [
+          {
+            "node": "Preparar Texto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Obtener URL Audio",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar Imagen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar Texto": {
+      "main": [
+        [
+          {
+            "node": "Anotar Mensajes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar Imagen": {
+      "main": [
+        [
+          {
+            "node": "Anotar Mensajes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtener URL Audio": {
+      "main": [
+        [
+          {
+            "node": "Descargar Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Descargar Audio": {
+      "main": [
+        [
+          {
+            "node": "Transcribir Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribir Audio": {
+      "main": [
+        [
+          {
+            "node": "Preparar Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar Audio": {
+      "main": [
+        [
+          {
+            "node": "Anotar Mensajes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anotar Mensajes": {
+      "main": [
+        [
+          {
+            "node": "Sala de Espera",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sala de Espera": {
+      "main": [
+        [
+          {
+            "node": "Juntar Mensajes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Juntar Mensajes": {
+      "main": [
+        [
+          {
+            "node": "¿Continuar?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Continuar?": {
+      "main": [
+        [
+          {
+            "node": "Detectar Intención",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Detectar Intención": {
+      "main": [
+        [
+          {
+            "node": "Switch Intención",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch Intención": {
+      "main": [
+        [
+          {
+            "node": "Resp: Comprobante",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Resp: Fotos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Resp: Divisas",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Resp: Mayor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Resp: Saludo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resp: Comprobante": {
+      "main": [
+        [
+          {
+            "node": "Unificar Respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resp: Fotos": {
+      "main": [
+        [
+          {
+            "node": "Unificar Respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resp: Divisas": {
+      "main": [
+        [
+          {
+            "node": "Unificar Respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resp: Mayor": {
+      "main": [
+        [
+          {
+            "node": "Unificar Respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resp: Saludo": {
+      "main": [
+        [
+          {
+            "node": "Unificar Respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM Fallback": {
+      "main": [
+        [
+          {
+            "node": "Unificar Respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Mini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "LLM Fallback",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "LLM Fallback",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "LLM Fallback",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unificar Respuesta": {
+      "main": [
+        [
+          {
+            "node": "Pausa Natural",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pausa Natural": {
+      "main": [
+        [
+          {
+            "node": "Enviar Mensaje",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "LLM Fallback",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "LLM Fallback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "6274aee4-fa7a-40a3-8660-4903e7f8ffc0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0e8bde4deae1064dc764467d7b62c1c626e8f56b29a11951c7619d086c641a17"
+  },
+  "id": "Oeu8iBM3jhzP2f52",
+  "tags": []
+}

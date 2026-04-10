@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:glamcosmetic.netlify.app)",
+      "WebFetch(domain:contreburger.com)",
+      "WebFetch(domain:rotiseriaweb.netlify.app)",
+      "WebFetch(domain:ropaaweb.netlify.app)",
+      "WebFetch(domain:mayoristaweb.netlify.app)",
+      "WebFetch(domain:cejasweb.netlify.app)",
+      "WebFetch(domain:opticademo.netlify.app)",
+      "WebFetch(domain:tuhandymanmiami.netlify.app)",
+      "WebFetch(domain:appcot.netlify.app)",
+      "Bash(npm run:*)"
+    ]
+  }
+}
